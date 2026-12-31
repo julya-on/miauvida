@@ -5,6 +5,25 @@ const mensagemConfirmacao = document.getElementById("mensagemConfirmacao");
 
 const URL_SCRIPT = "https://script.google.com/macros/s/AKfycbyZ-oBojt8S9JytprXJzeUmXeIU0ZQUL2Yocu_3O_YhZYRqZJvoGQffWJ5aOepHyDeVwA/exec";
 
+const campoTelefone = document.getElementById("telefone");
+
+campoTelefone.addEventListener("input", function() {
+
+    let numeros = campoTelefone.value.replace(/\D/g, "");
+
+    numeros = numeros.substring(0, 11);
+
+    if (numeros.length > 7) {
+        numeros = numeros.replace(/^(\d{2})(\d{5})(\d{0,4}).*/, "($1) $2-$3");
+    } else if (numeros.length > 2) {
+        numeros = numeros.replace(/^(\d{2})(\d{0,5})/, "($1) $2");
+    } else if (numeros.length > 0) {
+        numeros = numeros.replace(/^(\d*)/, "($1");
+    }
+
+    campoTelefone.value = numeros;
+
+});
 
 formulario.addEventListener("submit", async function(event) {
 
